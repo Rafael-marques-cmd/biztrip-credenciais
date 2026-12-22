@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: biztrip-api
+    runtime: docker
+    plan: free
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    autoDeployTrigger: checksPass
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: APP_DEBUG, value: "false" }
+      - { key: APP_LOCALE, value: pt_BR }
+      - { key: LOG_CHANNEL, value: stderr }
+      - { key: DB_CONNECTION, value: pgsql }
+      - { key: SESSION_DRIVER, value: array }
+      - { key: CACHE_STORE, value: database }
+      - { key: SEED_DEMO, value: "true" }
+      - { key: APP_KEY, sync: false }
+      - { key: APP_URL, sync: false }
+      - { key: DB_URL, sync: false }
+      - { key: FRONTEND_URL, sync: false }
