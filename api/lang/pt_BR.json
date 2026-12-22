@@ -1,0 +1,6 @@
+{
+  "(and :count more error)": "(e mais :count erro)",
+  "(and :count more errors)": "(e mais :count erros)",
+  "Unauthenticated.": "Não autenticado.",
+  "Too Many Attempts.": "Muitas tentativas. Aguarde um minuto e tente de novo."
+}
