@@ -34,6 +34,10 @@ export const toUpdatePayload = (form: FormValues, stored: StoredValue[]) => ({
   })),
 })
 
+/** Compara o que seria enviado, para que espaços nas pontas e senha em branco não contem como alteração. */
+export const hasChanges = (form: FormValues, initial: FormValues, stored: StoredValue[]) =>
+  JSON.stringify(toUpdatePayload(form, stored)) !== JSON.stringify(toUpdatePayload(initial, stored))
+
 /** Traduz a chave de erro da API para o caminho do React Hook Form; null = erro geral do formulário. */
 export function toFormPath(
   key: string,

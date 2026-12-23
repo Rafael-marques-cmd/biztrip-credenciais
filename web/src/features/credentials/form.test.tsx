@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor } from '@testing-library/react'
 import { http, HttpResponse } from 'msw/http'
 import { describe, expect, it } from 'vitest'
 import { credential, wooba, woobaParameters } from '@/test/fixtures'
@@ -185,11 +185,45 @@ describe('Editar credencial', () => {
       HttpResponse.json({ message: 'x', errors: { 'credentials.1.value': ['URL recusada.'] } }, { status: 422 }),
     )
     const user = await openEdit()
+    await user.type(screen.getByLabelText('Nome da credencial'), ' nova')
     await user.click(screen.getByRole('button', { name: 'Salvar' }))
 
     // Secret não foi enviado, então o índice 1 é a URL.
     expect(await screen.findByText('URL recusada.')).toBeInTheDocument()
     expect(screen.getByLabelText('URL de callback')).toHaveAccessibleDescription('URL recusada.')
+  })
+
+  it('só habilita Salvar enquanto houver diferença em relação ao registro', async () => {
+    const user = await openEdit()
+    const save = screen.getByRole('button', { name: 'Salvar' })
+    const name = screen.getByLabelText('Nome da credencial')
+
+    expect(save).toBeDisabled()
+    await user.type(name, 'x')
+    expect(save).toBeEnabled()
+    await user.type(name, '{Backspace}')
+    expect(save).toBeDisabled()
+    await user.type(name, '  ')
+    expect(save).toBeDisabled()
+  })
+
+  it('sem alteração não envia nem por submit direto, e clique duplo envia uma vez', async () => {
+    const bodies = captureBodies('put', '/credentials/cred-1', () => HttpResponse.json({ data: credential }))
+    const user = await openEdit()
+    const save = screen.getByRole('button', { name: 'Salvar' })
+
+    // false = o envio nativo do navegador também foi cancelado.
+    expect(fireEvent.submit(save.closest('form')!)).toBe(false)
+
+    await user.type(screen.getByLabelText('Secret'), 'novo-segredo')
+    // Dois cliques no mesmo instante, sem renderização entre eles.
+    act(() => {
+      save.click()
+      save.click()
+    })
+
+    expect(await screen.findByText('Credencial atualizada.')).toBeInTheDocument()
+    expect(bodies).toHaveLength(1)
   })
 
   it('devolve o foco ao botão que abriu o modal', async () => {

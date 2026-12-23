@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { credential, primeParameters } from '@/test/fixtures'
-import { toCreatePayload, toFormPath, toUpdatePayload } from './mapping'
+import { hasChanges, toCreatePayload, toFormPath, toUpdatePayload } from './mapping'
 
 const form = (values: Record<string, string>) => ({ description: ' Nome ', service_type: 'hotel', values })
 
@@ -25,6 +25,22 @@ describe('toUpdatePayload', () => {
   it('omite senha em branco e envia a preenchida', () => {
     expect(uuids({ 'p-key': 'k', 'p-secret': '  ' })).toEqual(['v-key', 'v-url'])
     expect(uuids({ 'p-key': 'k', 'p-secret': 'nova' })).toEqual(['v-key', 'v-secret', 'v-url'])
+  })
+})
+
+describe('hasChanges', () => {
+  const initial = form({ 'p-key': 'k', 'p-secret': '', 'p-url': '' })
+  const changed = (values: Record<string, string>) =>
+    hasChanges(form({ ...initial.values, ...values }), initial, credential.credential_values)
+
+  it('ignora espaços nas pontas e senha em branco', () => {
+    expect(changed({})).toBe(false)
+    expect(changed({ 'p-key': ' k ', 'p-secret': '   ', 'p-url': ' ' })).toBe(false)
+  })
+
+  it('percebe valor alterado e senha preenchida', () => {
+    expect(changed({ 'p-key': 'outra' })).toBe(true)
+    expect(changed({ 'p-secret': 'nova' })).toBe(true)
   })
 })
 
