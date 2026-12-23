@@ -5,7 +5,7 @@ Gestão das credenciais que uma agência usa para se conectar a fornecedores de 
 | | |
 |---|---|
 | Aplicação | https://biztrip-credenciais-delta.vercel.app |
-| API | https://biztrip-api.onrender.com |
+| API | https://biztrip-api-otff.onrender.com |
 | Swagger | `/api/documentation` na API |
 | Usuário de teste | `teste@biztrip.com.br` / `password` |
 
