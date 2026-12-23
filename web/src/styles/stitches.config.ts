@@ -1,6 +1,5 @@
 import { createStitches } from '@stitches/react'
 
-/** Tokens medidos nas telas do desafio. Ajuste aqui quando o style guide chegar. */
 export const { styled, globalCss, keyframes } = createStitches({
   theme: {
     colors: {
