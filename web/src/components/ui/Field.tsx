@@ -24,7 +24,6 @@ interface ControlProps {
   'aria-describedby': string | undefined
 }
 
-/** Rótulo, ajuda e erro ligados ao controle por id. */
 export function Field({
   label,
   required = false,

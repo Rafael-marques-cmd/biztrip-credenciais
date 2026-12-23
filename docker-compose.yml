@@ -2,7 +2,6 @@ x-api-env: &api-env
   APP_ENV: local
   APP_DEBUG: "true"
   APP_LOCALE: pt_BR
-  # Chave só para desenvolvimento local, versionada para o clone limpo subir. Nunca use em produção.
   APP_KEY: "base64:uSG4l41hBRUb7JGlE+Xo8dDa4DbirY6Y7a8vK0fl9rU="
   APP_URL: http://localhost:8000
   FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
@@ -24,7 +23,6 @@ services:
       - ./api/docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
     ports: ["5432:5432"]
     healthcheck:
-      # Por TCP: o socket local já responde durante a inicialização, antes de aceitar conexões da API.
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U biztrip -d biztrip"]
       interval: 3s
       retries: 20

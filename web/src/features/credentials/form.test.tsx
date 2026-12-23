@@ -49,7 +49,6 @@ describe('Criar credencial', () => {
     await user.type(screen.getByLabelText('Secret'), 'segredo')
     expect(screen.queryByLabelText('Usuário')).not.toBeInTheDocument()
     expect(screen.getByLabelText('Nome da credencial')).toHaveValue('Matriz')
-    // Fornecedor com um tipo só: já vem selecionado.
     expect(screen.getByRole('combobox', { name: 'Tipo de serviço' })).toHaveTextContent('Hotel')
 
     await user.dblClick(screen.getByRole('button', { name: 'Adicionar' }))
@@ -188,7 +187,6 @@ describe('Editar credencial', () => {
     await user.type(screen.getByLabelText('Nome da credencial'), ' nova')
     await user.click(screen.getByRole('button', { name: 'Salvar' }))
 
-    // Secret não foi enviado, então o índice 1 é a URL.
     expect(await screen.findByText('URL recusada.')).toBeInTheDocument()
     expect(screen.getByLabelText('URL de callback')).toHaveAccessibleDescription('URL recusada.')
   })
@@ -212,11 +210,9 @@ describe('Editar credencial', () => {
     const user = await openEdit()
     const save = screen.getByRole('button', { name: 'Salvar' })
 
-    // false = o envio nativo do navegador também foi cancelado.
     expect(fireEvent.submit(save.closest('form')!)).toBe(false)
 
     await user.type(screen.getByLabelText('Secret'), 'novo-segredo')
-    // Dois cliques no mesmo instante, sem renderização entre eles.
     act(() => {
       save.click()
       save.click()

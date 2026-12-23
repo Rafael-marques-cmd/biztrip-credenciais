@@ -33,7 +33,6 @@ export function UserMenu() {
   const queryClient = useQueryClient()
   const { mutate, isLoading } = useMutation({
     mutationFn: logout,
-    // Sai do aplicativo mesmo se a API falhar; o token expira sozinho.
     onSettled: () => {
       session.clear()
       void navigate('/login', { replace: true })

@@ -7,7 +7,6 @@ use Tests\TestCase;
 
 class OpenApiTest extends TestCase
 {
-    /** Documentação escrita à mão envelhece; este teste quebra quando uma rota fica de fora (ou sobra). */
     public function test_every_route_is_documented_and_vice_versa(): void
     {
         $this->artisan('l5-swagger:generate')->assertSuccessful();

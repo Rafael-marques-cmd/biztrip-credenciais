@@ -17,8 +17,6 @@
             <directory>app</directory>
         </include>
     </source>
-    <!-- <server> e não <env>: o Laravel lê $_SERVER primeiro, e com <env> os testes
-         apagariam o banco de desenvolvimento dentro do Docker. -->
     <php>
         <server name="APP_ENV" value="testing" force="true"/>
         <server name="APP_LOCALE" value="pt_BR" force="true"/>

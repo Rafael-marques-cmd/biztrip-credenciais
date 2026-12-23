@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class IndexCredentialRequest extends FormRequest
 {
-    /** Bytes UTF-8 inválidos fariam o PostgreSQL falhar com erro 500. */
     protected function prepareForValidation(): void
     {
         $this->merge(array_map(

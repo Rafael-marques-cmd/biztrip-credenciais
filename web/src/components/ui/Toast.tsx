@@ -47,7 +47,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([])
   const nextId = useRef(0)
 
-  // Mensagem repetida substitui a anterior: vários 401 simultâneos viram um aviso só.
   const show = useCallback<ShowToast>((message, tone = 'success') => {
     const id = nextId.current++
     setToasts((current) => [...current.filter((toast) => toast.message !== message), { id, message, tone }])

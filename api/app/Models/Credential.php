@@ -16,7 +16,6 @@ class Credential extends Model
 {
     use HasPublicUuid;
 
-    /** Relações exigidas por CredentialResource (evita N+1). */
     public const array RESOURCE_RELATIONS = ['provider.serviceTypes', 'values.parameter'];
 
     protected $attributes = ['active' => true];
@@ -46,7 +45,6 @@ class Credential extends Model
     protected function filter(Builder $query, array $filters): void
     {
         $query
-            // filled() e não o valor puro: a busca por "0" seria ignorada.
             ->when(filled($filters['name'] ?? null), fn (Builder $q) => $q
                 ->whereLike('description', self::contains($filters['name'])))
             ->when(filled($filters['provider'] ?? null), fn (Builder $q) => $q

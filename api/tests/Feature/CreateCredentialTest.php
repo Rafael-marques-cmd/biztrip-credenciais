@@ -39,7 +39,6 @@ class CreateCredentialTest extends TestCase
         $this->getJson("/api/v1/credentials/$uuid")->assertOk()->assertExactJson($response->json());
     }
 
-    /** Prova do requisito "novo fornecedor sem mudança de código": tudo aqui são linhas no banco. */
     public function test_brand_new_provider_works_without_code_changes(): void
     {
         $provider = Provider::create(['name' => 'LocaCar', 'slug' => 'locacar', 'active' => true]);

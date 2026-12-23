@@ -2,10 +2,6 @@ import type { UseFormReturn } from 'react-hook-form'
 import { parseApiError } from '@/lib/apiError'
 import { type FormValues, toFormPath } from './mapping'
 
-/**
- * Leva cada erro 422 ao campo correspondente e foca o primeiro.
- * Devolve o texto do alerta geral, ou null quando tudo coube nos campos.
- */
 export function applyApiErrors(
   form: UseFormReturn<FormValues>,
   error: unknown,

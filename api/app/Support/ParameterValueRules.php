@@ -6,7 +6,6 @@ use App\Models\CredentialParameter;
 use App\Models\CredentialValue;
 use Illuminate\Support\Facades\Validator;
 
-/** Valida um valor contra a definição (vinda do banco) do parâmetro. */
 final class ParameterValueRules
 {
     /** @return list<string> mensagens de erro; vazio quando válido */

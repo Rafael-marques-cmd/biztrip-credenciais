@@ -19,10 +19,8 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        // Mesma mensagem para e-mail inexistente e senha errada (não revela usuários).
         $credentials['email'] = mb_strtolower($credentials['email']);
 
-        // validate() confere a senha sem deixar o usuário preso no guard.
         if (! Auth::guard('web')->validate($credentials)) {
             throw new AuthenticationException(__('auth.failed'));
         }

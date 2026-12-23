@@ -69,7 +69,6 @@ export function SelectField({
   return (
     <Field label={label} required={required} hint={hint} error={error}>
       {(control) => (
-        // O select nativo oculto do Radix emite '' ao trocar as opções; isso não é escolha do usuário.
         <Select.Root value={value} onValueChange={(next) => next && onChange(next)} disabled={disabled}>
           <Trigger {...control} ref={ref} onBlur={onBlur}>
             <Select.Value placeholder={placeholder} />

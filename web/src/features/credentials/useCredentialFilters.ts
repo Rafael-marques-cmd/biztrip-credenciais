@@ -6,7 +6,6 @@ const toPage = (value: string | null) => {
   return Number.isInteger(page) && page > 0 ? page : 1
 }
 
-/** Filtros e página moram na URL: o link é compartilhável e o botão voltar funciona. */
 export function useCredentialFilters() {
   const [params, setParams] = useSearchParams()
 
@@ -22,7 +21,6 @@ export function useCredentialFilters() {
       return current
     }, options)
 
-  /** Mudar um filtro sempre volta para a página 1. */
   const setFilter = (key: 'name' | 'provider', value: string) =>
     setParams(
       (current) => {

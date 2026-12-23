@@ -27,7 +27,6 @@ class CredentialValue extends Model
         return $this->belongsTo(CredentialParameter::class, 'credential_parameter_id');
     }
 
-    /** Valor seguro para respostas: segredos nunca saem da API. */
     public function publicValue(): ?string
     {
         return $this->value !== null && $this->parameter->input_type->isSecret() ? self::MASK : $this->value;

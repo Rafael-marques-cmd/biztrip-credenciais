@@ -75,7 +75,10 @@ export function CredentialCard({ credential, onEdit }: CredentialCardProps) {
   const setActive = (next: boolean) =>
     mutate(next, {
       onSuccess: () => toast(`Credencial ${next ? 'ativada' : 'inativada'}.`),
-      onError: (error) => toast(parseApiError(error).message, 'error'),
+      onError: (error) => {
+        const { status, message } = parseApiError(error)
+        if (status !== 401) toast(message, 'error')
+      },
       onSettled: () => setConfirming(false),
     })
 

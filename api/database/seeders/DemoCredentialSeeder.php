@@ -9,10 +9,8 @@ use App\Models\CredentialParameter;
 use App\Models\Provider;
 use Illuminate\Database\Seeder;
 
-/** Credenciais fictícias para a demonstração. Não usa fake(): o Faker não existe na imagem de produção. */
 class DemoCredentialSeeder extends Seeder
 {
-    /** [slug do fornecedor, nome, tipo de serviço, ativa] */
     private const array CREDENTIALS = [
         ['wooba', 'Wooba - conta principal', 'flight', true],
         ['wooba', 'Wooba - hotéis corporativos', 'hotel', true],
@@ -30,7 +28,6 @@ class DemoCredentialSeeder extends Seeder
 
     public function run(CreateCredential $create): void
     {
-        // config() e não env(): com o cache de configuração, env() devolve null.
         if (! config('app.seed_demo') || Credential::query()->exists()) {
             return;
         }

@@ -14,7 +14,6 @@ import { buildSchema } from '../schema'
 import { CredentialForm } from './CredentialForm'
 import { RetryAlert } from './RetryAlert'
 
-/** Um segredo já gravado não volta da API: o campo começa vazio e em branco significa "manter". */
 const toEditableParameter = ({ value, parameter }: StoredValue) =>
   parameter.input_type === 'password' && value !== null
     ? { ...parameter, required: false, description: 'Deixe em branco para manter o valor atual.' }
@@ -52,12 +51,10 @@ function EditForm({ credential, onClose, onSavingChange }: EditFormProps) {
   const [generalError, setGeneralError] = useState<string | null>(null)
   const toast = useToast()
   const update = useUpdateCredential(credential.credential_uuid)
-  // `provider.service_type` traz só o tipo principal; a lista completa vem daqui.
   const definition = useProviderParameters(credential.provider.uuid)
 
   const parameters = useMemo(() => stored.map(toEditableParameter), [stored])
   const schema = useMemo(() => buildSchema(parameters), [parameters])
-  // Retrato do registro como foi aberto; o formulário é desmontado ao fechar ou salvar.
   const [initialValues] = useState<FormValues>(() => ({
     description: credential.description,
     service_type: credential.service_type,
@@ -88,7 +85,6 @@ function EditForm({ credential, onClose, onSavingChange }: EditFormProps) {
     onClose()
   })
 
-  // `formState.isSubmitting` só muda na próxima renderização; o ref bloqueia já no mesmo instante.
   const sending = useRef(false)
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()

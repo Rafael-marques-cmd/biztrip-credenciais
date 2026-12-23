@@ -15,7 +15,6 @@ class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! $this->app->isProduction());
 
         RateLimiter::for('login', function (Request $request) {
-            // O limite roda antes da validação: `email` ainda pode ser uma lista.
             $email = $request->input('email');
 
             return Limit::perMinute(5)->by((is_string($email) ? mb_strtolower($email) : '').'|'.$request->ip());

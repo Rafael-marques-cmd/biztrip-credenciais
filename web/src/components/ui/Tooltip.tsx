@@ -11,7 +11,6 @@ const Content = styled(RadixTooltip.Content, {
   fontSize: '$sm',
 })
 
-/** `children` precisa ser um único elemento que aceite foco e ref. */
 export function Tooltip({ label, children }: { label: string; children: ReactNode }) {
   return (
     <RadixTooltip.Root>

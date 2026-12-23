@@ -4,7 +4,7 @@ import { session } from './session'
 export const http = axios.create({
   baseURL: import.meta.env.VITE_API_URL,
   headers: { Accept: 'application/json' },
-  timeout: 90_000, // o plano gratuito pode levar ~1 min para acordar
+  timeout: 90_000,
 })
 
 http.interceptors.request.use((config) => {
@@ -19,7 +19,6 @@ export const setUnauthorizedHandler = (handler: () => void) => {
 }
 
 http.interceptors.response.use(undefined, (error: unknown) => {
-  // 401 no próprio login significa senha errada, não sessão expirada.
   if (isAxiosError(error) && error.response?.status === 401 && error.config?.url !== '/login') {
     session.clear()
     onUnauthorized()

@@ -43,7 +43,6 @@ export function CreateCredentialModal({ onClose }: { onClose: () => void }) {
     setProviderUuid(uuid)
     setProviderError(undefined)
     setGeneralError(null)
-    // Mantém o nome; tipo, valores e erros eram do fornecedor anterior.
     form.reset({ description: form.getValues('description'), service_type: '', values: {} })
   }
 

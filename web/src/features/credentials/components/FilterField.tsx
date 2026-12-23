@@ -37,7 +37,6 @@ interface FilterFieldProps {
   onChange: (value: string) => void
 }
 
-/** Campo de busca com espera. `value` vem da URL; mudanças externas (voltar, limpar) atualizam o texto. */
 export function FilterField({ label, value, onChange }: FilterFieldProps) {
   const [text, setText] = useState(value)
   const applied = useRef(value)

@@ -57,7 +57,6 @@ export function Modal({ title, onClose, children }: ModalProps) {
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
         <Overlay />
-        {/* Clique fora não fecha: evita perder o que já foi digitado. */}
         <Content {...returnFocus} aria-describedby={undefined} onInteractOutside={(event) => event.preventDefault()}>
           <Header>
             <Title>{title}</Title>

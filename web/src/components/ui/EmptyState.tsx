@@ -16,7 +16,6 @@ interface EmptyStateProps {
   title: string
   description?: string
   action?: ReactNode
-  /** Anuncia o conteúdo na hora; use em erros. */
   alert?: boolean
 }
 

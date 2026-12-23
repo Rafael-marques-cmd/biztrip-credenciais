@@ -54,14 +54,13 @@ class StoreCredentialRequest extends FormRequest
                 }
             }
 
-            // O que sobrou em $definitions não foi enviado.
             foreach ($definitions->where('required', true) as $missing) {
                 $validator->errors()->add('parameters', __('validation.required', ['attribute' => $missing->title]));
             }
         }];
     }
 
-    /** @return array<string, string|null> valores indexados pelo uuid do parâmetro */
+    /** @return array<string, string|null> */
     public function valuesByParameter(): array
     {
         return collect($this->submittedValues())

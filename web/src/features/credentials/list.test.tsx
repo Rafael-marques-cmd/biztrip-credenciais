@@ -57,7 +57,7 @@ describe('Lista de credenciais', () => {
 
     await user.type(screen.getByRole('searchbox', { name: 'Filtrar por fornecedor' }), 'prime')
     await waitFor(() => expect(requests.at(-1)).toBe('|prime|1'))
-    expect(requests).toEqual(['||1', '||2', '|prime|1']) // a espera evita uma chamada por tecla
+    expect(requests).toEqual(['||1', '||2', '|prime|1'])
     expect(router.state.location.search).toBe('?provider=prime')
 
     await user.type(screen.getByRole('searchbox', { name: 'Buscar por nome' }), 'conta')
@@ -131,6 +131,22 @@ describe('Ativar e inativar', () => {
 
     expect(await screen.findByText('Credencial ativada.')).toBeInTheDocument()
     expect(calls).toEqual(['active'])
+  })
+
+  it('sessão expirada ao inativar mostra um aviso só', async () => {
+    server.use(
+      http.patch(api('/credentials/cred-1/:action'), () =>
+        HttpResponse.json({ message: 'Não autenticado.' }, { status: 401 }),
+      ),
+    )
+    const { user, router } = renderApp()
+
+    await user.click(await findSwitch())
+    await user.click(await screen.findByRole('button', { name: 'Inativar' }))
+
+    expect(await screen.findByText('Sua sessão expirou. Entre novamente.')).toBeInTheDocument()
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'))
+    expect(screen.queryByText('Não autenticado.')).not.toBeInTheDocument()
   })
 
   it('falha mostra aviso e mantém o estado', async () => {

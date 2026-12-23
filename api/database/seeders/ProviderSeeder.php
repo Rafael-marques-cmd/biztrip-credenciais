@@ -8,7 +8,6 @@ use Illuminate\Support\Str;
 
 class ProviderSeeder extends Seeder
 {
-    /** [título, descrição, input_type, obrigatório] */
     private const array PROVIDERS = [
         ['name' => 'Wooba', 'types' => ['flight', 'hotel'], 'parameters' => [
             ['Usuário', 'Usuário de integração', 'text', true],

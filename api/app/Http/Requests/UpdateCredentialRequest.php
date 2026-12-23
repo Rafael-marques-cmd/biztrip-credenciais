@@ -43,7 +43,7 @@ class UpdateCredentialRequest extends FormRequest
                     continue;
                 }
                 if ($values->isMask($stored->parameter, $value)) {
-                    continue; // máscara devolvida pelo cliente = "não alterar"
+                    continue;
                 }
                 foreach ($values->check($stored->parameter, $value) as $message) {
                     $validator->errors()->add("credentials.$index.value", $message);
@@ -52,7 +52,7 @@ class UpdateCredentialRequest extends FormRequest
         }];
     }
 
-    /** @return array<string, string|null> apenas valores que devem mudar, pelo uuid de credential_values */
+    /** @return array<string, string|null> */
     public function changedValues(): array
     {
         $rules = app(ParameterValueRules::class);

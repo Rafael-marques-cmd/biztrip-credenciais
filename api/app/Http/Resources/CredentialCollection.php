@@ -11,8 +11,6 @@ class CredentialCollection extends ResourceCollection
     public $collects = CredentialResource::class;
 
     /**
-     * Reduz a paginação ao contrato do desafio (sem `links` nem metadados extras).
-     *
      * @param  array<string, mixed>  $paginated
      * @param  array<string, mixed>  $default
      * @return array<string, mixed>

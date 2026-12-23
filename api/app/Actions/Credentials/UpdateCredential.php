@@ -9,7 +9,7 @@ final class UpdateCredential
 {
     /**
      * @param  array{description: string, service_type: string}  $attributes
-     * @param  array<string, string|null>  $values  indexados pelo uuid de credential_values
+     * @param  array<string, string|null>  $values
      */
     public function __invoke(Credential $credential, array $attributes, array $values): Credential
     {

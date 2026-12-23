@@ -13,16 +13,12 @@ export const session = {
     memory = token
     try {
       localStorage.setItem(KEY, token)
-    } catch {
-      /* armazenamento bloqueado: segue em memória */
-    }
+    } catch {}
   },
   clear() {
     memory = null
     try {
       localStorage.removeItem(KEY)
-    } catch {
-      /* idem */
-    }
+    } catch {}
   },
 }

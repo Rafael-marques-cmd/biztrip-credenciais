@@ -4,12 +4,10 @@ import { TextField } from '@/components/ui/TextField'
 import type { Parameter } from '@/features/providers/api'
 import type { FormValues } from '../mapping'
 
-/** Um `input_type` desconhecido cai em texto simples. */
 const inputProps: Record<string, ComponentProps<'input'>> = {
   password: { type: 'password', autoComplete: 'new-password' },
   email: { type: 'email', inputMode: 'email' },
   url: { type: 'url', inputMode: 'url' },
-  // type="number" descartaria texto inválido antes de o Yup poder avisar.
   number: { type: 'text', inputMode: 'decimal' },
 }
 

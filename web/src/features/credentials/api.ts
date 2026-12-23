@@ -30,7 +30,6 @@ export const useCredentials = (filters: CredentialFilters) =>
     keepPreviousData: true,
   })
 
-/** Sem cache: o formulário copia os valores ao abrir e não pode partir de dados antigos. */
 export const useCredential = (uuid: string) =>
   useQuery({
     queryKey: ['credentials', 'detail', uuid],
@@ -67,7 +66,6 @@ export function useSetCredentialActive(uuid: string) {
   return useMutation({
     mutationFn: (active: boolean) => http.patch(`/credentials/${uuid}/${active ? 'active' : 'inactive'}`),
     onSuccess: (_response, active) => {
-      // A API já confirmou: atualiza a tela sem esperar a nova busca.
       queryClient.setQueriesData<CredentialPage>(
         { queryKey: ['credentials', 'list'] },
         (page) =>

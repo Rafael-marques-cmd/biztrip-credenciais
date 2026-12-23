@@ -11,7 +11,6 @@ export interface StoredValue {
   parameter: Parameter
 }
 
-/** Envia todos os parâmetros, na ordem: assim `parameters.N` no erro 422 aponta para `parameters[N]`. */
 export const toCreatePayload = (form: FormValues, parameters: Parameter[]) => ({
   description: form.description.trim(),
   service_type: form.service_type,
@@ -21,7 +20,6 @@ export const toCreatePayload = (form: FormValues, parameters: Parameter[]) => ({
   })),
 })
 
-/** Senha em branco na edição significa "manter a atual", por isso não é enviada. */
 export const editableValues = (form: FormValues, stored: StoredValue[]) =>
   stored.filter(({ parameter: p }) => p.input_type !== 'password' || !!form.values[p.uuid]?.trim())
 
@@ -34,11 +32,9 @@ export const toUpdatePayload = (form: FormValues, stored: StoredValue[]) => ({
   })),
 })
 
-/** Compara o que seria enviado, para que espaços nas pontas e senha em branco não contem como alteração. */
 export const hasChanges = (form: FormValues, initial: FormValues, stored: StoredValue[]) =>
   JSON.stringify(toUpdatePayload(form, stored)) !== JSON.stringify(toUpdatePayload(initial, stored))
 
-/** Traduz a chave de erro da API para o caminho do React Hook Form; null = erro geral do formulário. */
 export function toFormPath(
   key: string,
   sentParameterUuids: string[],

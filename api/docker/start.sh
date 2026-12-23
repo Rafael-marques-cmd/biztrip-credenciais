@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 php artisan migrate --force
-php artisan db:seed --force          # idempotente
+php artisan db:seed --force
 if [ "$APP_ENV" = "production" ]; then
-  php artisan optimize               # só em produção: cache de config quebra o isolamento dos testes
+  php artisan optimize
 fi
-export SERVER_NAME=":${PORT:-8000}"  # a hospedagem define PORT e faz o TLS
+export SERVER_NAME=":${PORT:-8000}"
 exec frankenphp run --config /etc/frankenphp/Caddyfile --adapter caddyfile

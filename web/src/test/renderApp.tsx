@@ -7,7 +7,6 @@ import { routes } from '@/app/routes'
 import { createQueryClient } from '@/lib/queryClient'
 import { session } from '@/lib/session'
 
-/** Monta o aplicativo inteiro em `path`, já autenticado por padrão. */
 export function renderApp(path = '/credenciais', { signedIn = true } = {}) {
   if (signedIn) session.set('1|token')
   else session.clear()

@@ -25,7 +25,7 @@ trait BuildsCredentials
     }
 
     /**
-     * @param  array<string, mixed>  $overrides  valores pelo título do parâmetro
+     * @param  array<string, mixed>  $overrides
      * @return list<array{credential_parameter_uuid: string, value: mixed}>
      */
     protected function parametersPayload(Provider $provider, array $overrides = []): array

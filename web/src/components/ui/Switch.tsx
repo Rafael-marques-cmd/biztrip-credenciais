@@ -11,7 +11,6 @@ const Root = styled(RadixSwitch.Root, {
   borderRadius: '$full',
   background: '$surface',
   cursor: 'pointer',
-  // Alvo de toque de 44 px sem mudar o desenho.
   '&::after': { content: '""', position: 'absolute', inset: '-12px -2px' },
   '&:focus-visible': focusRing,
   '&[data-state="checked"]': { borderColor: '$primary600', background: '$primary100' },
@@ -31,7 +30,6 @@ const Thumb = styled(RadixSwitch.Thumb, {
 interface SwitchProps {
   checked: boolean
   onChange: (checked: boolean) => void
-  /** Em andamento: ignora cliques, mas mantém o foco do teclado (um botão `disabled` o perderia). */
   busy?: boolean
   'aria-label': string
 }

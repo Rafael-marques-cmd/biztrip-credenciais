@@ -13,7 +13,6 @@ Route::prefix('v1')->group(function () {
 
         Route::get('providers', [ProviderController::class, 'index']);
 
-        // Rotas com o segmento literal "providers" antes de {credential}.
         Route::get('credentials/providers/{provider}/parameters', [ProviderController::class, 'parameters']);
         Route::post('credentials/providers/{provider}', [CredentialController::class, 'store']);
 

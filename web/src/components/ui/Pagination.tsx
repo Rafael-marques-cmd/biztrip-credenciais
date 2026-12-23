@@ -28,7 +28,6 @@ interface PaginationProps {
   page: number
   lastPage: number
   total: number
-  /** Singular e plural do que está sendo contado. */
   unit: [string, string]
   onChange: (page: number) => void
 }

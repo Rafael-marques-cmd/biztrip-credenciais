@@ -23,7 +23,6 @@ interface CredentialFormProps {
   providerField: ReactNode
   serviceTypes: string[]
   parameters: Parameter[]
-  /** Substitui os campos dinâmicos enquanto carregam ou quando falham. */
   parametersFallback?: ReactNode
 }
 
